@@ -1,6 +1,7 @@
 
 # Exercise 2
 import csv
+from datetime import datetime
 with open("data/sales.csv", mode="r", newline="", encoding="utf-8") as file:
     reader = csv.reader(file)
     for row in reader:
@@ -84,3 +85,10 @@ with open("data/sales.csv", mode="r", newline="", encoding="utf-8") as file:
 
 for product in sorted(product_totals):
     print(f"{product}: ${product_totals[product]:.2f}")
+
+# Exercise 8
+timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+with open("data/run_log.txt", mode="a", encoding="utf-8") as log_file:
+    log_file.write(f"{timestamp} - Total Revenue: ${overall_revenue:.2f}\n")
+    
