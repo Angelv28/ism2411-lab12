@@ -1,4 +1,6 @@
-
+# Reflection
+# 1. Python excels at automating repetitive tasks and processing massive datasets consistently without manual clicking, whereas Excel is more suited for smaller datasets and manual analysis.
+# 2. A retail store could benefit from append mode in Python to log daily sales data into a single file, allowing for easy tracking and analysis over time without overwriting previous data. 
 # Exercise 2
 import csv
 from datetime import datetime
@@ -91,4 +93,3 @@ timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 with open("data/run_log.txt", mode="a", encoding="utf-8") as log_file:
     log_file.write(f"{timestamp} - Total Revenue: ${overall_revenue:.2f}\n")
-    
