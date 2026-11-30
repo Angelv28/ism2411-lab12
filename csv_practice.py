@@ -57,3 +57,30 @@ with open("data/sales.csv", mode="r", newline="", encoding="utf-8") as infile, \
             writer.writerow([product, f"{price:.2f}", quantity, f"{line_total:.2f}"])
             written_rows += 1
 print(f"Written {written_rows} rows out of {total_rows} original rows.")
+
+# Exercise 6
+with open("data/sales.csv", mode="r", newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    overall_revenue = 0.0
+    for row in reader:
+        product = row["product"]
+        price = float(row["price"])
+        quantity = int(row["quantity"])
+        line_total = price * quantity
+        overall_revenue += line_total
+        print(f"{product}: {quantity} units x ${price:.2f} = ${line_total:.2f}")
+
+print(f"Overall total revenue: ${overall_revenue:.2f}")
+
+# Exercise 7
+product_totals = {}
+with open("data/sales.csv", mode="r", newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        product = row["product"]
+        line_total = float(row["price"]) * int(row["quantity"])
+
+        product_totals[product] = product_totals.get(product, 0.0) + line_total
+
+for product in sorted(product_totals):
+    print(f"{product}: ${product_totals[product]:.2f}")
